@@ -61,7 +61,7 @@ function menuPdfPlugin(): Plugin {
                   'Content-Disposition': `attachment; filename="${match}"`,
                   'X-Content-Type-Options': 'nosniff',
                   'Access-Control-Allow-Origin': '*',
-                  'Cache-Control': 'public, max-age=600',
+                  'Cache-Control': 'no-store, no-cache, must-revalidate',
                 });
                 if (req.method === 'HEAD') {
                   return res.end();

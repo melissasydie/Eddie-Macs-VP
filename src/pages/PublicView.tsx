@@ -421,13 +421,13 @@ function DownloadsView({ setCurrentView }: { setCurrentView: (v: any) => void })
     {
       id: 'halfprice',
       name: 'Wednesday Half-Price Captains Table',
-      tagline: 'Great food. Great company. Half the price!',
+      tagline: 'Great food. Great company. Great deals!',
       badge: 'Wednesdays Only • Sit Down Only',
       file: 'wednesday-half-price.pdf',
       size: '2.0 MB • PDF',
       color: 'border-green-600',
       badgeColor: 'bg-green-600 text-white',
-      highlights: '16 Legendary Mains at 50% Off: Ribs, Eisbein, Steaks, Burgers & Seafood',
+      highlights: 'Selected Main Menu Items: Ribs, Eisbein, Steaks, Burgers & Seafood',
     },
   ];
 

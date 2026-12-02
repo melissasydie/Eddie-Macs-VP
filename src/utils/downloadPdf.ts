@@ -6,8 +6,12 @@
 export async function downloadPdfFile(url: string, filename: string): Promise<void> {
   const cleanFilename = filename.toLowerCase().endsWith('.pdf') ? filename : `${filename}.pdf`;
   
-  const response = await fetch(url, {
+  const separator = url.includes('?') ? '&' : '?';
+  const cacheBustedUrl = `${url}${separator}t=${Date.now()}`;
+
+  const response = await fetch(cacheBustedUrl, {
     method: 'GET',
+    cache: 'no-store',
     headers: {
       'Accept': 'application/pdf',
     },
