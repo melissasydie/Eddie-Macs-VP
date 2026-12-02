@@ -1063,7 +1063,7 @@ function SpecialsView({ specials }: { specials: any[] }) {
         "id": "s6",
         "dayOfWeek": "WEDNESDAY",
         "title": "Famous Half-Price Captains Table",
-        "description": "Choice of 16 main meals @ half price. All day special",
+        "description": "Selected main menu @ Half-Price",
         "price": "HALF PRICE",
         "colorTheme": "green"
     },
@@ -1917,111 +1917,137 @@ function AdditionalMenuOptionsView() {
 function WednesdayHalfPriceView() {
   const meals = [
     {
-        "name": "Burger",
-        "orig": "R125",
-        "half": "R63"
+      name: 'Burger',
+      description: 'Homemade 180g beef/grilled chicken burger, with a side of hand-crafted fries',
+      note: 'Add Bacon / Cheese - R20 Each',
+      price: 'R63',
     },
     {
-        "name": "Chicken Schnitzel",
-        "orig": "R149",
-        "half": "R75"
+      name: 'Chicken Schnitzel',
+      description: 'Crumbed breast with creamy sauce & hand-crafted fries',
+      price: 'R75',
     },
     {
-        "name": "Bangers & Mash",
-        "orig": "R139",
-        "half": "R70"
+      name: 'Bangers & Mash',
+      description: '3 Pork/beef sausages with mash & onion gravy',
+      price: 'R70',
     },
     {
-        "name": "Fish & Chips",
-        "orig": "R159",
-        "half": "R80"
+      name: 'Fish & Chips',
+      description: 'Golden-fried, served with hand-crafted fries & our tangy sauce',
+      price: 'R99',
     },
     {
-        "name": "Braai Meal",
-        "orig": "R189",
-        "half": "R95"
+      name: 'Braai Meal',
+      description: 'Lamb chop, chicken sosatie, wors, pork rasher & hand crafted fries',
+      price: 'R139',
     },
     {
-        "name": "Nachos",
-        "orig": "R169",
-        "half": "R85"
+      name: 'Nachos',
+      description: 'Spicy mince smothered in cheese, with salsa, guacamole & sour cream',
+      price: 'R99',
     },
     {
-        "name": "250g Steak, Egg & Chips",
-        "orig": "R169",
-        "half": "R85"
+      name: '250g Steak, Egg & Chips',
+      description: 'Sirloin served with an egg & hand-crafted fries',
+      price: 'R99',
     },
     {
-        "name": "Eisbein",
-        "orig": "R199",
-        "half": "R100"
+      name: 'Eisbein',
+      description: '"The house speciality" served crispy with sauerkraut & mash',
+      price: 'R139',
     },
     {
-        "name": "T-Bone 350g",
-        "orig": "R189",
-        "half": "R95"
+      name: 'T-Bone 350g',
+      description: 'Served rare, medium rare, medium with hand-crafted fries',
+      price: 'R119',
     },
     {
-        "name": "400g Ribs",
-        "orig": "R189",
-        "half": "R95"
+      name: '400g Ribs',
+      description: 'Served with hand-crafted fries',
+      price: 'R119',
     },
     {
-        "name": "800gr Ribs",
-        "orig": "R299",
-        "half": "R145"
+      name: '800gr Ribs',
+      description: 'Served with hand-crafted fries',
+      price: 'R189',
     },
     {
-        "name": "Mixed Grill",
-        "orig": "R189",
-        "half": "R95"
+      name: 'Mixed Grill',
+      description: 'Loin chop, sirloin, pork/beef sausage & egg with hand-crafted fries',
+      price: 'R139',
     },
     {
-        "name": "Grilled Rump",
-        "orig": "R189",
-        "half": "R95"
+      name: 'Grilled Rump',
+      description: '300g rump swiss cut',
+      price: 'R119',
     },
     {
-        "name": "Calamari",
-        "orig": "R179",
-        "half": "R90"
+      name: 'Calamari',
+      description: 'Grilled in garlic, lemon & herb/deep fried with hand-cut fries & salad',
+      price: 'R99',
     },
     {
-        "name": "Surf & Turf",
-        "orig": "R219",
-        "half": "R110"
+      name: 'Surf & Turf',
+      description: '200g prime rump & calamari dusted with seasonal flour',
+      price: 'R139',
     },
     {
-        "name": "Fish & Calamari",
-        "orig": "R219",
-        "half": "R110"
-    }
-];
+      name: 'Fish & Calamari',
+      description: 'Golden fried hake fillet with grilled/fried calamari',
+      price: 'R139',
+    },
+  ];
+
+  const leftMeals = meals.slice(0, 8);
+  const rightMeals = meals.slice(8);
+
+  const renderMealRow = (meal: typeof meals[number], idx: number) => (
+    <div key={idx} className="flex justify-between items-start gap-4 border-b border-stone-800/50 pb-4 group hover:bg-stone-900/70 p-2 -mx-2 rounded transition-colors">
+      <div className="flex-1">
+        <span className="text-lg font-bold uppercase tracking-wider text-white block">{meal.name}</span>
+        {meal.description && (
+          <p className="text-stone-400 text-xs sm:text-sm mt-1 uppercase tracking-wide">{meal.description}</p>
+        )}
+        {meal.note && (
+          <p className="text-yellow-500 text-xs font-black mt-1 uppercase tracking-wider">{meal.note}</p>
+        )}
+      </div>
+      <div className="shrink-0">
+        <span className="inline-block text-2xl font-black text-red-500 bg-red-600/10 px-3 py-1 rounded border border-red-900/50">{meal.price}</span>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="animate-in fade-in duration-500 max-w-4xl mx-auto">
-      <div className="text-center mb-16 relative">
+    <div className="animate-in fade-in duration-500 max-w-5xl mx-auto">
+      <div className="text-center mb-12 relative">
          <div className="absolute top-1/2 left-0 w-full h-1 bg-stone-800 -z-10"></div>
          <div className="inline-block bg-stone-950 px-8">
             <h2 className="text-5xl md:text-7xl font-black uppercase tracking-wider text-white mb-0 leading-none drop-shadow-xl" style={{ fontFamily: 'var(--font-slug)' }}>Wednesday</h2>
             <h2 className="text-5xl md:text-7xl font-black uppercase tracking-wider text-red-600 drop-shadow-xl leading-none" style={{ fontFamily: 'var(--font-slug)' }}>Half-Price</h2>
+            <p className="text-sm md:text-base font-black uppercase tracking-widest text-red-500 mt-1">On Selected Menu Items</p>
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-yellow-500 drop-shadow-xl mt-2 leading-none" style={{ fontFamily: 'var(--font-slug)' }}>Captains Table</h2>
          </div>
       </div>
-      <p className="text-center text-stone-300 font-bold uppercase tracking-widest mb-12 text-xl">Great Food. Great Company. Half The Price!</p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-        {meals.map((meal: any, idx: number) => (
-          <div key={idx} className="flex justify-between items-center border-b border-stone-800/50 pb-4 group hover:bg-stone-900 p-2 -mx-2 rounded transition-colors">
-            <span className="text-lg font-bold uppercase tracking-wider text-white">{meal.name}</span>
-            <div className="flex items-center gap-3">
-               <span className="text-stone-500 line-through text-sm font-black">{meal.orig}</span>
-               <span className="text-2xl font-black text-red-600 bg-red-600/10 px-3 py-1 rounded border border-red-900/50">{meal.half}</span>
-            </div>
-          </div>
-        ))}
+      <div className="text-center mb-12 space-y-3">
+        <p className="text-stone-300 font-bold uppercase tracking-widest text-xl">Great Food. Great Company. Great Deals!</p>
+        <div className="inline-block px-5 py-1.5 bg-red-600 text-white text-xs font-black uppercase tracking-widest">Sit Down Only</div>
       </div>
-      <p className="text-center text-stone-500 font-bold uppercase tracking-widest mt-12">All Weights Pre-Cooked</p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+        <div className="space-y-4">
+          {leftMeals.map(renderMealRow)}
+        </div>
+        <div className="space-y-4">
+          {rightMeals.map(renderMealRow)}
+        </div>
+      </div>
+      <div className="mt-12 text-center">
+        <div className="inline-block border-2 border-yellow-500/50 px-6 py-2">
+          <p className="text-yellow-500 font-black uppercase tracking-widest text-sm">All Weights Pre-Cooked</p>
+        </div>
+      </div>
     </div>
   );
 }
